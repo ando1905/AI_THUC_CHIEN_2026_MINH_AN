@@ -101,16 +101,27 @@
   - [ ] Xử lý trạng thái loading và fallback hiển thị khi không có link demo hoặc khi API gặp lỗi.
 - **Priority:** P0 (MVP)
 
+#### US-08: Trang quản trị (Admin CMS) cập nhật thông tin
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:L`
+- **Story:** As an Quản trị viên (Admin / Thành viên team), I want đăng nhập vào trang quản trị bảo mật để xem, chỉnh sửa thông tin thành viên, thêm/sửa dự án tiêu biểu và xem hộp thư liên hệ so that đội ngũ có thể chủ động cập nhật dữ liệu hiển thị trên website mọi lúc mà không cần can thiệp code hay database thủ công.
+- **Acceptance criteria:**
+  - [ ] **Xác thực Admin:** Có trang đăng nhập `/admin/login` (username/password), cấp JWT/Session token khi thành công, từ chối truy cập (HTTP 401/403) và tự động redirect về trang login nếu chưa xác thực khi vào các trang `/admin/*`.
+  - [ ] **Quản lý Thành viên (Team Members):** Danh sách 4 thành viên, form chỉnh sửa thông tin từng người: Tên, Role, Bio, Avatar URL, Kỹ năng (tags), Kinh nghiệm, Dự án tiêu biểu, Link liên hệ; API `PUT /api/admin/members/:id` cập nhật vào database.
+  - [ ] **Quản lý Dự án (Featured Projects):** Danh sách dự án, form thêm mới/chỉnh sửa/xóa dự án; API `POST|PUT|DELETE /api/admin/projects` cập nhật tức thì lên website.
+  - [ ] **Hộp thư Liên hệ (Contact Messages):** Xem danh sách các tin nhắn gửi từ form `US-06`, đánh dấu trạng thái Đã đọc/Chưa đọc (`GET|PATCH /api/admin/contacts`).
+  - [ ] Có nút Đăng xuất (Logout) xóa token và bảo vệ route an toàn.
+- **Priority:** P0 (Được bổ sung vào MVP theo yêu cầu mở rộng)
+
 ---
 
 ## Later phases
-- **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ và quản lý dự án thay vì cập nhật qua database/seed data (chuyển sang P2 theo quyết định Q3).
+- **P2 — Phân quyền chi tiết (RBAC):** Phân quyền riêng cho từng thành viên chỉ được sửa profile của chính mình.
+- **P2 — Đổi mật khẩu & Quản lý nhiều tài khoản Admin.**
 
 ---
 
 ## Out of scope
 - **Hệ thống đăng nhập / phân quyền cho khách truy cập:** Không cần thiết cho mục tiêu giới thiệu team ở MVP.
-- **Trang quản trị (Admin Dashboard) trong MVP:** Giữ cho MVP gọn gàng và tập trung vào trải nghiệm của khách xem hồ sơ; việc cập nhật nội dung được thực hiện qua database/seed data.
 - **Blog / Tin tức / Tuyển dụng đa vị trí động:** Vượt quá phạm vi nhóm 4 thành viên cố định trong giai đoạn đầu.
 - **Đa ngôn ngữ (i18n) tự động:** MVP tập trung một ngôn ngữ chính để ra mắt nhanh; mở rộng ở phase sau nếu có nhu cầu.
 
@@ -122,7 +133,7 @@
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Q1 (Form liên hệ trực tiếp):** Đã quyết định triển khai Form gửi tin nhắn liên hệ trực tiếp trên website (lưu dữ liệu qua Backend API `POST /api/contacts`, validate đầy đủ trường bắt buộc, có phản hồi gửi thành công) - đưa vào phạm vi MVP dưới dạng story `US-06` (người duyệt: User).
 - **Q2 (Dự án tiêu biểu của Team):** Đã quyết định đưa mục Dự án tiêu biểu của Team vào phạm vi MVP dưới dạng story `US-07` (lấy dữ liệu từ Backend API `GET /api/projects`, hiển thị tên, mô tả, ảnh, tech stack và link demo/repo) để tăng sức thuyết phục với khách hàng và nhà tuyển dụng (người duyệt: User).
-- **Q3 (Quản trị nội dung & Seed data):** Quyết định quản lý dữ liệu thành viên và dự án ở giai đoạn MVP thông qua Database / Seed data / File cấu hình có schema rõ ràng, không xây dựng giao diện Admin CMS trong MVP để tối ưu tốc độ bàn giao sản phẩm. Trang quản trị Admin CMS được xếp vào Phase P2 (người duyệt: User).
+- **Q3 (Trang quản trị Admin CMS):** Quyết định nâng cấp xây dựng **Trang quản trị (Admin CMS)** bảo mật (JWT authentication) ngay trong phạm vi dự án dưới dạng story `US-08`: Quản lý 4 hồ sơ thành viên, Quản lý dự án tiêu biểu và Xem hộp thư liên hệ nhận được từ website (người duyệt: User).
 
 ---
 
