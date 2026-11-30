@@ -40,7 +40,7 @@
 - **Acceptance criteria:**
   - [ ] Endpoint `GET /api/members` (hỗ trợ query `?role=PM|BA|FE|BE` hoặc trả toàn bộ 4 thành viên) trả về HTTP 200 với đầy đủ trường tối thiểu: `id`, `name`, `role` (`PM` | `BA` | `FE` | `BE`), `avatarUrl`, `shortBio`, `skills` (mảng tags).
   - [ ] Endpoint `GET /api/members/:id` trả về HTTP 200 với thông tin chi tiết: toàn bộ trường cơ bản + `experience`, `featuredProjects`, `contactLinks` (LinkedIn / GitHub / Email), và trả về HTTP 404 khi `id` không tồn tại.
-  - [ ] Có seed data chuẩn cho đủ 4 vai trò (`PM`, `BA`, `FE`, `BE`) với schema được validate rõ ràng.
+  - [ ] Có seed data chuẩn cho đủ 4 vai trò (`PM`, `BA`, `FE`, `BE`) với schema được validate rõ ràng (sử dụng bộ dữ liệu mẫu tại [seed-data.json](./seed-data.json)).
 - **Priority:** P0 (MVP)
 
 #### US-02: Tổng quan Team (Hero / About Section)
@@ -79,25 +79,23 @@
   - [ ] Trên Mobile (< 768px): danh sách thành viên hiển thị 1 cột, không xuất hiện thanh cuộn ngang (`overflow-x`), nút lọc và nút xem chi tiết dễ chạm.
 - **Priority:** P0 (MVP)
 
-#### US-06: Form gửi tin nhắn liên hệ trực tiếp
+#### US-06: Khu vực Liên hệ & Hiển thị Gmail chính thức
 - **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
-- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want điền và gửi form liên hệ trực tiếp trên website (họ tên, email, tiêu đề, nội dung tin nhắn) so that tôi có thể để lại lời nhắn hợp tác ngay lập tức mà không bắt buộc phải mở ứng dụng mail riêng.
+- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem rõ địa chỉ Gmail liên hệ chính thức (`nguyenductuan1101@gmail.com`) và gửi thông tin liên hệ trên website so that tôi có thể kết nối hợp tác với team ngay lập tức.
 - **Acceptance criteria:**
-  - [ ] Khu vực liên hệ có form gồm các trường: Họ và tên (bắt buộc), Email liên hệ (bắt buộc, đúng định dạng email), Tiêu đề (tùy chọn), Nội dung tin nhắn (bắt buộc, tối thiểu 10 ký tự).
-  - [ ] Endpoint `POST /api/contacts` nhận payload `{ name, email, subject, message }`, validate dữ liệu đầu vào và lưu trữ tin nhắn / trả về HTTP 201 với mã phản hồi thành công.
+  - [ ] Hiển thị nổi bật địa chỉ Gmail liên hệ chính thức của team: `nguyenductuan1101@gmail.com` kèm nút bấm `mailto:nguyenductuan1101@gmail.com` và nút sao chép nhanh email.
+  - [ ] Khu vực liên hệ hỗ trợ form gửi lời nhắn trực tiếp (Họ và tên, Email, Tiêu đề, Nội dung tin nhắn) qua `POST /api/contacts` hoặc chuyển tiếp thông tin liên hệ về `nguyenductuan1101@gmail.com`.
   - [ ] Xử lý validation ở cả client và server: thông báo lỗi rõ ràng nếu thiếu trường hoặc sai định dạng email.
   - [ ] Hiển thị trạng thái gửi (loading spinner), thông báo thành công và tự động reset form sau khi gửi thành công.
-  - [ ] Có cơ chế chống spam cơ bản (rate limiting hoặc debounce nút gửi).
 - **Priority:** P0 (MVP)
 
-#### US-07: Mục Dự án tiêu biểu của Team (Team Featured Projects)
+#### US-07: Mục Dự án tiêu biểu của Team — "Profile Website Giới Thiệu Team"
 - **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
-- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem danh sách các dự án tiêu biểu mà cả team đã cùng thực hiện (tên dự án, hình ảnh/banner, mô tả ngắn, công nghệ sử dụng, link demo/GitHub) so that tôi đánh giá được năng lực thực chiến và sản phẩm thực tế của cả nhóm.
+- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem dự án tiêu biểu của nhóm là **"Profile Website Giới Thiệu Team"** (tên dự án, hình ảnh/banner, mô tả ngắn, công nghệ sử dụng, link GitHub/Project) so that tôi đánh giá được năng lực thực chiến và sản phẩm thực tế của cả 4 thành viên (`PM`, `BA`, `FE`, `BE`).
 - **Acceptance criteria:**
-  - [ ] Endpoint `GET /api/projects` trả về HTTP 200 danh sách dự án của team với các trường: `id`, `title`, `description`, `thumbnailUrl`, `techStack` (danh sách công nghệ), `demoUrl` (tùy chọn), `repoUrl` (tùy chọn).
-  - [ ] Khu vực dự án trên giao diện hiển thị danh sách thẻ dự án trực quan (dạng lưới responsive), có hiển thị tag công nghệ nổi bật.
-  - [ ] Có nút liên kết mở Demo hoặc Repo mã nguồn trong tab mới an toàn (`rel="noopener noreferrer"`).
-  - [ ] Có dữ liệu seed mẫu cho ít nhất 2–3 dự án tiêu biểu của nhóm.
+  - [ ] Endpoint `GET /api/projects` trả về HTTP 200 danh sách dự án của team từ [seed-data.json](./seed-data.json), trong đó dự án tiêu biểu chính là **"Profile Website Giới Thiệu Team"** với các trường: `id`, `title`, `description`, `thumbnailUrl`, `techStack`, `demoUrl`, `repoUrl` (`https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN`).
+  - [ ] Khu vực dự án trên giao diện hiển thị thẻ dự án trực quan (dạng lưới responsive), có hiển thị tag công nghệ nổi bật.
+  - [ ] Có nút liên kết mở Demo / GitHub Project hoặc Repo mã nguồn trong tab mới an toàn (`rel="noopener noreferrer"`).
   - [ ] Xử lý trạng thái loading và fallback hiển thị khi không có link demo hoặc khi API gặp lỗi.
 - **Priority:** P0 (MVP)
 
@@ -131,9 +129,9 @@
 - **Cơ cấu đội ngũ MVP:** Cố định 4 thành viên ứng với 4 vai trò `PM`, `BA`, `FE`, `BE` (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Nguồn dữ liệu:** Lấy động từ Backend API, không hardcode cứng trên Frontend (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
-- **Q1 (Form liên hệ trực tiếp):** Đã quyết định triển khai Form gửi tin nhắn liên hệ trực tiếp trên website (lưu dữ liệu qua Backend API `POST /api/contacts`, validate đầy đủ trường bắt buộc, có phản hồi gửi thành công) - đưa vào phạm vi MVP dưới dạng story `US-06` (người duyệt: User).
-- **Q2 (Dự án tiêu biểu của Team):** Đã quyết định đưa mục Dự án tiêu biểu của Team vào phạm vi MVP dưới dạng story `US-07` (lấy dữ liệu từ Backend API `GET /api/projects`, hiển thị tên, mô tả, ảnh, tech stack và link demo/repo) để tăng sức thuyết phục với khách hàng và nhà tuyển dụng (người duyệt: User).
-- **Q3 (Trang quản trị Admin CMS):** Quyết định nâng cấp xây dựng **Trang quản trị (Admin CMS)** bảo mật (JWT authentication) ngay trong phạm vi dự án dưới dạng story `US-08`: Quản lý 4 hồ sơ thành viên, Quản lý dự án tiêu biểu và Xem hộp thư liên hệ nhận được từ website (người duyệt: User).
+- **Q1 (Thông tin liên hệ Gmail):** Hiển thị trực tiếp địa chỉ Gmail chính thức `nguyenductuan1101@gmail.com` (`mailto:nguyenductuan1101@gmail.com`) ở khu vực liên hệ và hồ sơ team, kết hợp form liên hệ trên website (`US-06`, người duyệt: User).
+- **Q2 (Dự án tiêu biểu của Team):** Lấy dự án **"Profile Website Giới Thiệu Team"** làm dự án tiêu biểu của nhóm (`US-07`, repo `https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN`, người duyệt: User).
+- **Q3 (Dữ liệu mẫu & Quản trị):** Khởi tạo bộ dữ liệu mẫu (Seed Data) chuẩn hóa dựa trên chính project này tại [docs/product/seed-data.json](./seed-data.json) cho 4 vai trò (`PM`, `BA`, `FE`, `BE`) và dự án `"Profile Website Giới Thiệu Team"`, đồng thời hỗ trợ cập nhật qua Trang quản trị Admin CMS (`US-08`, người duyệt: User).
 
 ---
 

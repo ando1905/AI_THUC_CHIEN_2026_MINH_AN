@@ -1,0 +1,131 @@
+{
+  "team": {
+    "name": "AI Thực Chiến 2026 Team",
+    "slogan": "Xây dựng sản phẩm thực chiến — Chuẩn quy trình SDLC hiện đại",
+    "description": "Đội ngũ phát triển phần mềm gồm 4 thành viên chuyên trách (PM, BA, FE, BE), phối hợp chặt chẽ từ phân tích yêu cầu, thiết kế kiến trúc đến phát triển và kiểm thử sản phẩm hoàn chỉnh.",
+    "contactEmail": "nguyenductuan1101@gmail.com",
+    "repositoryUrl": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
+    "projectBoardUrl": "https://github.com/users/ando1905/projects/1/"
+  },
+  "members": [
+    {
+      "id": "member-pm",
+      "name": "Nguyễn Đức Tuấn",
+      "role": "PM",
+      "roleTitle": "Product / Project Manager",
+      "avatarUrl": "/avatars/pm-avatar.png",
+      "shortBio": "Chịu trách nhiệm định hình tầm nhìn sản phẩm, chốt phạm vi MVP, ước lượng timeline và điều phối tiến độ Sprint giữa BA, FE, BE.",
+      "skills": ["Product Management", "Agile/Scrum", "Sprint Planning", "Risk Management", "GitHub Projects"],
+      "experience": [
+        {
+          "period": "2024 - 2026",
+          "position": "Product / Project Manager",
+          "summary": "Quản lý vòng đời phát triển sản phẩm theo chuẩn Open SDLC, điều phối backlog và tối ưu hóa tốc độ bàn giao MVP."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Profile Website Giới Thiệu Team",
+          "roleInProject": "PM — Định nghĩa PRD/SRS, quản lý lộ trình MVP và điều phối GitHub Project."
+        }
+      ],
+      "contactLinks": {
+        "email": "nguyenductuan1101@gmail.com",
+        "github": "https://github.com/ando1905",
+        "linkedin": "https://linkedin.com/in/nguyenductuan"
+      }
+    },
+    {
+      "id": "member-ba",
+      "name": "Trần Minh An",
+      "role": "BA",
+      "roleTitle": "Business Analyst",
+      "avatarUrl": "/avatars/ba-avatar.png",
+      "shortBio": "Phân tích yêu cầu nghiệp vụ, làm rõ bài toán với Stakeholder và chuẩn hóa bộ User Stories cùng Acceptance Criteria có thể kiểm thử.",
+      "skills": ["Requirement Analysis", "SRS / PRD", "User Stories", "Acceptance Criteria", "Wireframing"],
+      "experience": [
+        {
+          "period": "2024 - 2026",
+          "position": "Business Analyst",
+          "summary": "Chuyển hóa ý tưởng của Stakeholder thành đặc tả kỹ thuật rõ ràng, chuẩn hóa luồng người dùng và tiêu chí nghiệm thu."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Profile Website Giới Thiệu Team",
+          "roleInProject": "BA — Phân tích User Story, chuẩn hóa AC1-AC5 và đồng bộ đặc tả SRS lên GitHub Project."
+        }
+      ],
+      "contactLinks": {
+        "email": "nguyenductuan1101@gmail.com",
+        "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
+        "linkedin": "https://linkedin.com/in/minhan-ba"
+      }
+    },
+    {
+      "id": "member-fe",
+      "name": "Lê Hoàng Nam",
+      "role": "FE",
+      "roleTitle": "Frontend Developer",
+      "avatarUrl": "/avatars/fe-avatar.png",
+      "shortBio": "Xây dựng giao diện web hiện đại, mượt mà, tối ưu trải nghiệm người dùng (UX/UI) và đảm bảo tương thích đa thiết bị (Responsive).",
+      "skills": ["React / Next.js", "TypeScript", "Tailwind CSS", "Responsive UI", "REST API Integration"],
+      "experience": [
+        {
+          "period": "2024 - 2026",
+          "position": "Frontend Engineer",
+          "summary": "Thiết kế và phát triển hệ thống giao diện component-driven, xử lý state, bộ lọc động và trạng thái loading/error thân thiện."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Profile Website Giới Thiệu Team",
+          "roleInProject": "FE — Xây dựng Hero section, lưới 4 thành viên, bộ lọc theo vai trò, modal chi tiết và giao diện Admin CMS."
+        }
+      ],
+      "contactLinks": {
+        "email": "nguyenductuan1101@gmail.com",
+        "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
+        "linkedin": "https://linkedin.com/in/hoangnam-fe"
+      }
+    },
+    {
+      "id": "member-be",
+      "name": "Phạm Quốc Bảo",
+      "role": "BE",
+      "roleTitle": "Backend Developer",
+      "avatarUrl": "/avatars/be-avatar.png",
+      "shortBio": "Thiết kế kiến trúc dữ liệu, phát triển hệ thống RESTful API hiệu năng cao, bảo mật xác thực Admin và quản lý cơ sở dữ liệu.",
+      "skills": ["Node.js / Go", "RESTful API", "Database Design", "JWT Authentication", "Schema Validation"],
+      "experience": [
+        {
+          "period": "2024 - 2026",
+          "position": "Backend Engineer",
+          "summary": "Xây dựng API chuẩn hóa, thiết kế schema dữ liệu, cơ chế seed data tự động và bảo mật hệ thống quản trị."
+        }
+      ],
+      "featuredProjects": [
+        {
+          "name": "Profile Website Giới Thiệu Team",
+          "roleInProject": "BE — Cung cấp API danh sách/chi tiết thành viên, dự án tiêu biểu, lưu liên hệ và xác thực Admin CMS."
+        }
+      ],
+      "contactLinks": {
+        "email": "nguyenductuan1101@gmail.com",
+        "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
+        "linkedin": "https://linkedin.com/in/quocbao-be"
+      }
+    }
+  ],
+  "featuredProjects": [
+    {
+      "id": "proj-team-website",
+      "title": "Profile Website Giới Thiệu Team",
+      "description": "Website giới thiệu tổng quan đội ngũ 4 thành viên (PM, BA, FE, BE), hỗ trợ lọc theo vai trò, xem hồ sơ năng lực chi tiết, liên hệ qua Gmail nguyenductuan1101@gmail.com và quản trị nội dung qua Admin CMS.",
+      "thumbnailUrl": "/projects/team-profile-website.png",
+      "techStack": ["TypeScript", "React / Next.js", "Tailwind CSS", "REST API", "GitHub Projects SDLC"],
+      "demoUrl": "https://github.com/users/ando1905/projects/1/",
+      "repoUrl": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN"
+    }
+  ]
+}
