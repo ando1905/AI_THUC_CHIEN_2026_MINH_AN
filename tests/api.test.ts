@@ -56,7 +56,7 @@ test("US-01 & US-04: GET /api/members/:id returns member details and 404 when no
     const detail = (await res.json()) as MemberDetail;
     assert.equal(detail.id, "member-pm");
     assert.equal(detail.role, "PM");
-    assert.equal(detail.contactLinks.email, "dominan1905@gmail.com");
+    assert.equal(detail.contactLinks.email, "dominhan1905@gmail.com");
     assert.ok(detail.experience.length > 0);
 
     const notFound = await fetch(`${baseUrl}/api/members/non-existent`);
@@ -64,12 +64,12 @@ test("US-01 & US-04: GET /api/members/:id returns member details and 404 when no
   });
 });
 
-test("US-02 & Q1: GET /api/team returns team info with official Gmail dominan1905@gmail.com", async () => {
+test("US-02 & Q1: GET /api/team returns team info with official Gmail dominhan1905@gmail.com", async () => {
   await withTestServer(async (baseUrl) => {
     const res = await fetch(`${baseUrl}/api/team`);
     assert.equal(res.status, 200);
     const team = (await res.json()) as TeamInfo;
-    assert.equal(team.contactEmail, "dominan1905@gmail.com");
+    assert.equal(team.contactEmail, "dominhan1905@gmail.com");
     assert.ok(team.name.includes("AI Thực Chiến 2026"));
   });
 });
@@ -155,7 +155,7 @@ test("US-08: Admin CMS requires JWT auth and updates members, projects, and cont
         experience: [],
         featuredProjects: [],
         contactLinks: {
-          email: "dominan1905@gmail.com",
+          email: "dominhan1905@gmail.com",
           github: "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
           linkedin: "https://linkedin.com",
         },
@@ -197,7 +197,7 @@ test("US-02 & US-05: Static HTML pages (/ and /admin) load properly", async () =
     const homeRes = await fetch(`${baseUrl}/`);
     assert.equal(homeRes.status, 200);
     const homeHtml = await homeRes.text();
-    assert.ok(homeHtml.includes("dominan1905@gmail.com"));
+    assert.ok(homeHtml.includes("dominhan1905@gmail.com"));
     assert.ok(homeHtml.includes("lg:grid-cols-4"));
 
     const adminRes = await fetch(`${baseUrl}/admin`);

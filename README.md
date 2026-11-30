@@ -1,6 +1,6 @@
 # AI Thực Chiến 2026 — Profile Website Giới Thiệu Team (PM, BA, FE, BE) & Admin CMS
 
-Ứng dụng website giới thiệu đội ngũ 4 thành viên (`PM`, `BA`, `FE`, `BE`), dự án tiêu biểu của nhóm, kênh liên hệ qua Gmail `dominan1905@gmail.com` kèm biểu mẫu liên hệ trực tiếp và trang Quản trị (Admin CMS) được phát triển theo quy trình **Open SDLC Skills**.
+Ứng dụng website giới thiệu đội ngũ 4 thành viên (`PM`, `BA`, `FE`, `BE`), dự án tiêu biểu của nhóm, kênh liên hệ qua Gmail `dominhan1905@gmail.com` kèm biểu mẫu liên hệ trực tiếp và trang Quản trị (Admin CMS) được phát triển theo quy trình **Open SDLC Skills**.
 
 - **GitHub Repository:** [https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN](https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN)
 - **GitHub Project Board:** [https://github.com/users/ando1905/projects/1/views/1](https://github.com/users/ando1905/projects/1/views/1)
@@ -24,7 +24,7 @@
 | **US-03** | Danh sách 4 thẻ thành viên (`PM`, `BA`, `FE`, `BE`) và bộ lọc theo vai trò (`All`, `PM`, `BA`, `FE`, `BE`) | ✅ Done |
 | **US-04** | Modal xem hồ sơ chi tiết thành viên (kinh nghiệm, dự án tiêu biểu, link liên hệ) | ✅ Done |
 | **US-05** | Giao diện Responsive trên Desktop (lưới 4 cột), Tablet (2 cột) và Mobile (1 cột) | ✅ Done |
-| **US-06** | Khu vực Liên hệ hiển thị Gmail `dominan1905@gmail.com` (`Q1`) & Form gửi tin nhắn (`POST /api/contacts`) | ✅ Done |
+| **US-06** | Khu vực Liên hệ hiển thị Gmail `dominhan1905@gmail.com` (`Q1`) & Form gửi tin nhắn (`POST /api/contacts`) | ✅ Done |
 | **US-07** | Mục Dự án tiêu biểu của Team (`GET /api/projects`) — **"Profile Website Giới Thiệu Team"** (`Q2`) | ✅ Done |
 | **US-08** | Trang Quản trị Admin CMS (`/admin`) xác thực JWT, cập nhật 4 thành viên, dự án và xem hộp thư liên hệ (`Q3`) | ✅ Done |
 

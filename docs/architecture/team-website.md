@@ -5,7 +5,7 @@
 **Stack:** TypeScript 5.x (Node.js 22 LTS) + REST JSON Contracts (Runtime Schema Validation) + Tailwind CSS + Docker
 
 ## Problem
-Đội ngũ 4 thành viên (`PM`, `BA`, `FE`, `BE`) cần một ứng dụng web hoàn chỉnh để giới thiệu năng lực tổng quan của nhóm, hồ sơ chi tiết từng thành viên, dự án tiêu biểu ("Profile Website Giới Thiệu Team"), kênh liên hệ qua Gmail `dominan1905@gmail.com` kèm form gửi tin nhắn trực tiếp, và trang quản trị (Admin CMS) có xác thực JWT để cập nhật dữ liệu động mà không cần sửa code tĩnh.
+Đội ngũ 4 thành viên (`PM`, `BA`, `FE`, `BE`) cần một ứng dụng web hoàn chỉnh để giới thiệu năng lực tổng quan của nhóm, hồ sơ chi tiết từng thành viên, dự án tiêu biểu ("Profile Website Giới Thiệu Team"), kênh liên hệ qua Gmail `dominhan1905@gmail.com` kèm form gửi tin nhắn trực tiếp, và trang quản trị (Admin CMS) có xác thực JWT để cập nhật dữ liệu động mà không cần sửa code tĩnh.
 
 ## Design
 
@@ -32,7 +32,7 @@ flowchart LR
 2. **`src/server/store.ts` (Data Repository)**: Quản lý đọc/ghi dữ liệu bền vững (`data/db.json`), tự động khởi tạo từ `docs/product/seed-data.json` khi khởi chạy lần đầu, hỗ trợ in-memory isolation khi chạy test.
 3. **`src/server/auth.ts` (JWT Security Module)**: Xác thực tài khoản quản trị viên, ký và kiểm tra token HMAC-SHA256 (JWT) không phụ thuộc thư viện ngoài phức tạp.
 4. **`src/server/app.ts` (HTTP Application & API Router)**: Phục vụ các endpoint công khai (`/api/team`, `/api/members`, `/api/members/:id`, `/api/projects`, `/api/contacts`) và các endpoint quản trị được bảo vệ (`/api/admin/login`, `/api/admin/members/:id`, `/api/admin/projects`, `/api/admin/contacts`), đồng thời phục vụ giao diện Frontend.
-5. **`public/` (Responsive Frontend & Admin CMS)**: Giao diện người dùng sử dụng Tailwind CSS đáp ứng đầy đủ `US-02` đến `US-08` (Hero, Role Filter, Member Detail Modal, Featured Projects, Contact Form & Gmail `dominan1905@gmail.com`, và Admin CMS Portal).
+5. **`public/` (Responsive Frontend & Admin CMS)**: Giao diện người dùng sử dụng Tailwind CSS đáp ứng đầy đủ `US-02` đến `US-08` (Hero, Role Filter, Member Detail Modal, Featured Projects, Contact Form & Gmail `dominhan1905@gmail.com`, và Admin CMS Portal).
 
 ## Language choices
 | Component | Language | Why this one | Type gate in CI |
@@ -65,7 +65,7 @@ Nguồn chân lý duy nhất (Single Source of Truth) nằm tại `src/contracts
 ## Delivery slices
 1. **Slice 1 (Contracts & Store — `US-01`, `US-07`):** Định nghĩa schema, runtime validators và data store nạp `docs/product/seed-data.json`.
 2. **Slice 2 (Public & Admin REST APIs — `US-01`, `US-06`, `US-07`, `US-08`):** Hoàn thiện toàn bộ endpoints cùng JWT authentication và bộ test tự động.
-3. **Slice 3 (Public Website UI — `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`):** Giao diện Hero, lưới 4 thành viên, bộ lọc vai trò, modal chi tiết, dự án tiêu biểu, khu vực liên hệ Gmail `dominan1905@gmail.com` + form liên hệ.
+3. **Slice 3 (Public Website UI — `US-02`, `US-03`, `US-04`, `US-05`, `US-06`, `US-07`):** Giao diện Hero, lưới 4 thành viên, bộ lọc vai trò, modal chi tiết, dự án tiêu biểu, khu vực liên hệ Gmail `dominhan1905@gmail.com` + form liên hệ.
 4. **Slice 4 (Admin CMS UI — `US-08`):** Giao diện đăng nhập Admin, chỉnh sửa thành viên, quản lý dự án và hộp thư liên hệ.
 
 Dependency chain: `Slice 1 → {Slice 2, Slice 3} → Slice 4`.

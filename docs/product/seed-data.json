@@ -3,7 +3,7 @@
     "name": "AI Thực Chiến 2026 Team",
     "slogan": "Xây dựng sản phẩm thực chiến — Chuẩn quy trình SDLC hiện đại",
     "description": "Đội ngũ phát triển phần mềm gồm 4 thành viên chuyên trách (PM, BA, FE, BE), phối hợp chặt chẽ từ phân tích yêu cầu, thiết kế kiến trúc đến phát triển và kiểm thử sản phẩm hoàn chỉnh.",
-    "contactEmail": "dominan1905@gmail.com",
+    "contactEmail": "dominhan1905@gmail.com",
     "repositoryUrl": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
     "projectBoardUrl": "https://github.com/users/ando1905/projects/1/"
   },
@@ -30,7 +30,7 @@
         }
       ],
       "contactLinks": {
-        "email": "dominan1905@gmail.com",
+        "email": "dominhan1905@gmail.com",
         "github": "https://github.com/ando1905",
         "linkedin": "https://linkedin.com/in/nguyenductuan"
       }
@@ -57,7 +57,7 @@
         }
       ],
       "contactLinks": {
-        "email": "dominan1905@gmail.com",
+        "email": "dominhan1905@gmail.com",
         "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
         "linkedin": "https://linkedin.com/in/minhan-ba"
       }
@@ -84,7 +84,7 @@
         }
       ],
       "contactLinks": {
-        "email": "dominan1905@gmail.com",
+        "email": "dominhan1905@gmail.com",
         "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
         "linkedin": "https://linkedin.com/in/hoangnam-fe"
       }
@@ -111,7 +111,7 @@
         }
       ],
       "contactLinks": {
-        "email": "dominan1905@gmail.com",
+        "email": "dominhan1905@gmail.com",
         "github": "https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN",
         "linkedin": "https://linkedin.com/in/quocbao-be"
       }
@@ -121,7 +121,7 @@
     {
       "id": "proj-team-website",
       "title": "Profile Website Giới Thiệu Team",
-      "description": "Website giới thiệu tổng quan đội ngũ 4 thành viên (PM, BA, FE, BE), hỗ trợ lọc theo vai trò, xem hồ sơ năng lực chi tiết, liên hệ qua Gmail dominan1905@gmail.com và quản trị nội dung qua Admin CMS.",
+      "description": "Website giới thiệu tổng quan đội ngũ 4 thành viên (PM, BA, FE, BE), hỗ trợ lọc theo vai trò, xem hồ sơ năng lực chi tiết, liên hệ qua Gmail dominhan1905@gmail.com và quản trị nội dung qua Admin CMS.",
       "thumbnailUrl": "/projects/team-profile-website.png",
       "techStack": ["TypeScript", "React / Next.js", "Tailwind CSS", "REST API", "GitHub Projects SDLC"],
       "demoUrl": "https://github.com/users/ando1905/projects/1/",
