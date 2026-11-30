@@ -90,10 +90,20 @@
   - [ ] Có cơ chế chống spam cơ bản (rate limiting hoặc debounce nút gửi).
 - **Priority:** P0 (MVP)
 
+#### US-07: Mục Dự án tiêu biểu của Team (Team Featured Projects)
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
+- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem danh sách các dự án tiêu biểu mà cả team đã cùng thực hiện (tên dự án, hình ảnh/banner, mô tả ngắn, công nghệ sử dụng, link demo/GitHub) so that tôi đánh giá được năng lực thực chiến và sản phẩm thực tế của cả nhóm.
+- **Acceptance criteria:**
+  - [ ] Endpoint `GET /api/projects` trả về HTTP 200 danh sách dự án của team với các trường: `id`, `title`, `description`, `thumbnailUrl`, `techStack` (danh sách công nghệ), `demoUrl` (tùy chọn), `repoUrl` (tùy chọn).
+  - [ ] Khu vực dự án trên giao diện hiển thị danh sách thẻ dự án trực quan (dạng lưới responsive), có hiển thị tag công nghệ nổi bật.
+  - [ ] Có nút liên kết mở Demo hoặc Repo mã nguồn trong tab mới an toàn (`rel="noopener noreferrer"`).
+  - [ ] Có dữ liệu seed mẫu cho ít nhất 2–3 dự án tiêu biểu của nhóm.
+  - [ ] Xử lý trạng thái loading và fallback hiển thị khi không có link demo hoặc khi API gặp lỗi.
+- **Priority:** P0 (MVP)
+
 ---
 
 ## Later phases
-- **P1 — Mục Dự án tiêu biểu của Team:** Giới thiệu các case study chung của cả nhóm ngoài dự án cá nhân (cần làm rõ Q2).
 - **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ thay vì cập nhật qua database/seed data (cần làm rõ Q3).
 
 ---
@@ -110,11 +120,10 @@
 - **Nguồn dữ liệu:** Lấy động từ Backend API, không hardcode cứng trên Frontend (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Q1 (Form liên hệ trực tiếp):** Đã quyết định triển khai Form gửi tin nhắn liên hệ trực tiếp trên website (lưu dữ liệu qua Backend API `POST /api/contacts`, validate đầy đủ trường bắt buộc, có phản hồi gửi thành công) - đưa vào phạm vi MVP dưới dạng story `US-06` (người duyệt: User).
+- **Q2 (Dự án tiêu biểu của Team):** Đã quyết định đưa mục Dự án tiêu biểu của Team vào phạm vi MVP dưới dạng story `US-07` (lấy dữ liệu từ Backend API `GET /api/projects`, hiển thị tên, mô tả, ảnh, tech stack và link demo/repo) để tăng sức thuyết phục với khách hàng và nhà tuyển dụng (người duyệt: User).
 
 ---
 
 ## Open questions & assumptions
-1. **Q2 (Team showcase):** Có cần thêm mục Dự án tiêu biểu của Team ở phiên bản tiếp theo hay không?  
-   - *Default (chưa xác nhận):* Tách sang P1 (Later phases); MVP chỉ hiển thị dự án tiêu biểu trong hồ sơ từng thành viên.
-2. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
+1. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
    - *Default (chưa xác nhận):* Cập nhật qua database/seed data ở MVP; Admin CMS chuyển sang P2.
