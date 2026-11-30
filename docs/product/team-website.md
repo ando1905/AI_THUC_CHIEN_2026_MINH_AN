@@ -1,7 +1,7 @@
 # PRD / SRS: Website giới thiệu Team (PM, BA, FE, BE)
 
 **Date:** 2026-11-30
-**Status:** draft
+**Status:** accepted
 **Owner:** Stakeholder / PM
 **Source:** [user-story-team-website.md](../../user-story-team-website.md)
 
@@ -104,12 +104,13 @@
 ---
 
 ## Later phases
-- **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ thay vì cập nhật qua database/seed data (cần làm rõ Q3).
+- **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ và quản lý dự án thay vì cập nhật qua database/seed data (chuyển sang P2 theo quyết định Q3).
 
 ---
 
 ## Out of scope
 - **Hệ thống đăng nhập / phân quyền cho khách truy cập:** Không cần thiết cho mục tiêu giới thiệu team ở MVP.
+- **Trang quản trị (Admin Dashboard) trong MVP:** Giữ cho MVP gọn gàng và tập trung vào trải nghiệm của khách xem hồ sơ; việc cập nhật nội dung được thực hiện qua database/seed data.
 - **Blog / Tin tức / Tuyển dụng đa vị trí động:** Vượt quá phạm vi nhóm 4 thành viên cố định trong giai đoạn đầu.
 - **Đa ngôn ngữ (i18n) tự động:** MVP tập trung một ngôn ngữ chính để ra mắt nhanh; mở rộng ở phase sau nếu có nhu cầu.
 
@@ -121,9 +122,9 @@
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Q1 (Form liên hệ trực tiếp):** Đã quyết định triển khai Form gửi tin nhắn liên hệ trực tiếp trên website (lưu dữ liệu qua Backend API `POST /api/contacts`, validate đầy đủ trường bắt buộc, có phản hồi gửi thành công) - đưa vào phạm vi MVP dưới dạng story `US-06` (người duyệt: User).
 - **Q2 (Dự án tiêu biểu của Team):** Đã quyết định đưa mục Dự án tiêu biểu của Team vào phạm vi MVP dưới dạng story `US-07` (lấy dữ liệu từ Backend API `GET /api/projects`, hiển thị tên, mô tả, ảnh, tech stack và link demo/repo) để tăng sức thuyết phục với khách hàng và nhà tuyển dụng (người duyệt: User).
+- **Q3 (Quản trị nội dung & Seed data):** Quyết định quản lý dữ liệu thành viên và dự án ở giai đoạn MVP thông qua Database / Seed data / File cấu hình có schema rõ ràng, không xây dựng giao diện Admin CMS trong MVP để tối ưu tốc độ bàn giao sản phẩm. Trang quản trị Admin CMS được xếp vào Phase P2 (người duyệt: User).
 
 ---
 
 ## Open questions & assumptions
-1. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
-   - *Default (chưa xác nhận):* Cập nhật qua database/seed data ở MVP; Admin CMS chuyển sang P2.
+*(Toàn bộ các câu hỏi mở ban đầu Q1, Q2, Q3 đã được làm rõ và đưa vào mục Decided. Không còn câu hỏi mở nào tồn đọng cho phạm vi MVP).*
