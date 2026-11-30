@@ -1,0 +1,112 @@
+# PRD / SRS: Website giới thiệu Team (PM, BA, FE, BE)
+
+**Date:** 2026-11-30
+**Status:** draft
+**Owner:** Stakeholder / PM
+**Source:** [user-story-team-website.md](../../user-story-team-website.md)
+
+---
+
+## Problem
+Đối tác, khách hàng tiềm năng và nhà tuyển dụng chưa có một trang thông tin tập trung, trực quan để nắm bắt nhanh năng lực tổng quan của team 4 thành viên (`PM`, `BA`, `FE`, `BE`) và hồ sơ chi tiết từng người (kỹ năng, kinh nghiệm, dự án tiêu biểu, kênh liên hệ). Việc chia sẻ hồ sơ rời rạc (CV, link riêng lẻ) hoặc hardcode dữ liệu trên giao diện tĩnh gây khó khăn khi cập nhật thông tin và làm giảm tính chuyên nghiệp khi tiếp cận cơ hội hợp tác.
+
+> **Evidence note:** Chưa có số liệu đo lường lưu lượng truy cập hay tỷ lệ chuyển đổi hiện tại; các chỉ số dưới đây sử dụng baseline `unknown — instrument first` theo nguyên tắc `/product-define`.
+
+---
+
+## Target user
+- **Khách truy cập bên ngoài (Đối tác / Nhà tuyển dụng / Khách hàng tiềm năng):** Cần đánh giá nhanh cơ cấu nhân sự, năng lực từng vai trò (`PM`, `BA`, `FE`, `BE`) và tìm đúng đầu mối liên hệ hợp tác.
+- **Thành viên Team / Stakeholder (gián tiếp):** Cần dữ liệu hồ sơ được quản lý qua Backend API (tránh hardcode) để dễ cập nhật về sau.
+
+---
+
+## Success metrics
+| Metric | Baseline | Target |
+|--------|----------|--------|
+| Tỷ lệ khách truy cập xem chi tiết ít nhất 1 hồ sơ thành viên | unknown — instrument first | ≥ 40% phiên truy cập trong tháng đầu |
+| Tỷ lệ khách truy cập nhấn vào liên kết liên hệ (Email / LinkedIn / GitHub) hoặc CTA | unknown — instrument first | ≥ 10% phiên truy cập |
+| Thời gian tải và hiển thị đầy đủ danh sách 4 thành viên trên Desktop & Mobile | unknown — instrument first | < 2 giây trên kết nối tiêu chuẩn; 0 lỗi vỡ layout |
+
+---
+
+## MVP scope — the core journey
+**Core user journey:** Khách truy cập mở website → đọc thông tin tổng quan & định hướng của team (Hero/About) và bấm CTA → xem lưới 4 thẻ thành viên (`PM`, `BA`, `FE`, `BE`) được tải từ Backend API → lọc theo vai trò nếu cần → mở xem hồ sơ chi tiết của một thành viên (kinh nghiệm, dự án tiêu biểu, link liên hệ) trên cả Desktop và Mobile.
+
+### P0 User Stories (MVP)
+
+#### US-01: Backend API cung cấp danh sách và chi tiết thành viên
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
+- **Story:** As a hệ thống Frontend (phục vụ khách truy cập), I want lấy danh sách 4 thành viên và hồ sơ chi tiết từng người từ Backend API so that dữ liệu không bị hardcode trên giao diện và dễ cập nhật qua database/seed data.
+- **Acceptance criteria:**
+  - [ ] Endpoint `GET /api/members` (hỗ trợ query `?role=PM|BA|FE|BE` hoặc trả toàn bộ 4 thành viên) trả về HTTP 200 với đầy đủ trường tối thiểu: `id`, `name`, `role` (`PM` | `BA` | `FE` | `BE`), `avatarUrl`, `shortBio`, `skills` (mảng tags).
+  - [ ] Endpoint `GET /api/members/:id` trả về HTTP 200 với thông tin chi tiết: toàn bộ trường cơ bản + `experience`, `featuredProjects`, `contactLinks` (LinkedIn / GitHub / Email), và trả về HTTP 404 khi `id` không tồn tại.
+  - [ ] Có seed data chuẩn cho đủ 4 vai trò (`PM`, `BA`, `FE`, `BE`) với schema được validate rõ ràng.
+- **Priority:** P0 (MVP)
+
+#### US-02: Tổng quan Team (Hero / About Section)
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:S`
+- **Story:** As a khách truy cập, I want xem tên team, slogan, mô tả ngắn về định hướng làm việc và nút CTA ngay phần đầu trang so that tôi hiểu nhanh giá trị của team và điều hướng xuống danh sách thành viên hoặc khu vực liên hệ.
+- **Acceptance criteria:**
+  - [ ] Hiển thị rõ tên team, slogan và đoạn giới thiệu ngắn về định hướng làm việc của nhóm.
+  - [ ] Có ít nhất 1 nút CTA (Call-to-Action) cuộn mượt hoặc điều hướng chính xác đến khu vực danh sách thành viên / liên hệ.
+  - [ ] Bố cục gọn gàng, không tràn màn hình ngang trên Desktop và Mobile.
+- **Priority:** P0 (MVP)
+
+#### US-03: Danh sách 4 thành viên & Lọc theo vai trò
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
+- **Story:** As a khách truy cập, I want xem danh sách 4 thẻ thành viên (`PM`, `BA`, `FE`, `BE`) lấy từ Backend API và lọc theo từng vai trò so that tôi nhanh chóng nhận diện đúng người và kỹ năng mình quan tâm.
+- **Acceptance criteria:**
+  - [ ] Hiển thị đầy đủ 4 thẻ thành viên tương ứng 4 vai trò `PM`, `BA`, `FE`, `BE` từ API `GET /api/members`.
+  - [ ] Mỗi thẻ hiển thị tối thiểu: Ảnh đại diện, Họ tên, Vai trò (`Role`), Giới thiệu ngắn (`Bio`), Danh sách kỹ năng nổi bật (`Tags`).
+  - [ ] Bộ lọc vai trò gồm các tùy chọn `All`, `PM`, `BA`, `FE`, `BE`; khi chọn một vai trò, danh sách cập nhật chỉ hiển thị thành viên khớp vai trò đó; chọn `All` hiển thị lại đủ 4 thành viên.
+  - [ ] Khi API đang tải hiển thị trạng thái loading (skeleton/spinner); khi API lỗi hiển thị thông báo lỗi thân thiện (kèm nút thử lại) và không vỡ layout.
+- **Priority:** P0 (MVP)
+
+#### US-04: Xem hồ sơ chi tiết thành viên & Kênh liên hệ
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
+- **Story:** As a khách truy cập, I want nhấn vào thẻ thành viên (hoặc nút "Xem chi tiết") để xem kinh nghiệm, dự án tiêu biểu và link liên hệ so that tôi đánh giá sâu năng lực từng thành viên và liên hệ hợp tác được ngay.
+- **Acceptance criteria:**
+  - [ ] Nhấn vào thẻ thành viên hoặc nút **Xem chi tiết** mở giao diện chi tiết (modal hoặc trang chi tiết) lấy dữ liệu từ API.
+  - [ ] Hiển thị đầy đủ: thông tin cơ bản, kinh nghiệm làm việc, dự án tiêu biểu và các liên kết liên hệ (`LinkedIn`, `GitHub`, `Email` với `mailto:` hoặc link mở tab mới an toàn).
+  - [ ] Xử lý trạng thái loading / error / đóng modal hoặc quay lại danh sách mượt mà.
+- **Priority:** P0 (MVP)
+
+#### US-05: Giao diện Responsive trên Desktop & Mobile
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:S`
+- **Story:** As a khách truy cập trên máy tính hoặc điện thoại, I want toàn bộ website hiển thị cân đối, dễ đọc và dễ thao tác ở mọi kích thước màn hình so that trải nghiệm xem hồ sơ team luôn chuyên nghiệp.
+- **Acceptance criteria:**
+  - [ ] Trên Desktop (≥ 1024px): danh sách thành viên hiển thị dạng lưới 2 hoặc 4 cột cân đối.
+  - [ ] Trên Mobile (< 768px): danh sách thành viên hiển thị 1 cột, không xuất hiện thanh cuộn ngang (`overflow-x`), nút lọc và nút xem chi tiết dễ chạm.
+- **Priority:** P0 (MVP)
+
+---
+
+## Later phases
+- **P1 — Form gửi tin nhắn liên hệ trực tiếp:** Cho phép khách gửi yêu cầu hợp tác trực tiếp trên web thay vì chỉ bấm link Email/LinkedIn (cần làm rõ Q1).
+- **P1 — Mục Dự án tiêu biểu của Team:** Giới thiệu các case study chung của cả nhóm ngoài dự án cá nhân (cần làm rõ Q2).
+- **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ thay vì cập nhật qua database/seed data (cần làm rõ Q3).
+
+---
+
+## Out of scope
+- **Hệ thống đăng nhập / phân quyền cho khách truy cập:** Không cần thiết cho mục tiêu giới thiệu team ở MVP.
+- **Blog / Tin tức / Tuyển dụng đa vị trí động:** Vượt quá phạm vi nhóm 4 thành viên cố định trong giai đoạn đầu.
+- **Đa ngôn ngữ (i18n) tự động:** MVP tập trung một ngôn ngữ chính để ra mắt nhanh; mở rộng ở phase sau nếu có nhu cầu.
+
+---
+
+## Decided
+- **Cơ cấu đội ngũ MVP:** Cố định 4 thành viên ứng với 4 vai trò `PM`, `BA`, `FE`, `BE` (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
+- **Nguồn dữ liệu:** Lấy động từ Backend API, không hardcode cứng trên Frontend (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
+- **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
+
+---
+
+## Open questions & assumptions
+1. **Q1 (Contact flow):** Có cần form gửi tin nhắn liên hệ trực tiếp trên web ở MVP hay chỉ hiển thị link Email/LinkedIn/GitHub?  
+   - *Default (chưa xác nhận):* Chỉ hiển thị link Email/LinkedIn/GitHub trong MVP; form liên hệ chuyển sang P1.
+2. **Q2 (Team showcase):** Có cần thêm mục Dự án tiêu biểu của Team ở phiên bản tiếp theo hay không?  
+   - *Default (chưa xác nhận):* Tách sang P1 (Later phases); MVP chỉ hiển thị dự án tiêu biểu trong hồ sơ từng thành viên.
+3. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
+   - *Default (chưa xác nhận):* Cập nhật qua database/seed data ở MVP; Admin CMS chuyển sang P2.
+4. **Assumption (GitHub Sync):** Để đồng bộ các P0 User Stories (`US-01` đến `US-05`) thành GitHub Issues và gắn vào GitHub Project (`https://github.com/users/ando1905/projects/1/`), cần xác định repository GitHub đích và môi trường có `gh` CLI đã đăng nhập quyền `project` + `repo`.

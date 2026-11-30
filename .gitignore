@@ -1,0 +1,6 @@
+# Nested external repository
+open-sdlc-skills/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
