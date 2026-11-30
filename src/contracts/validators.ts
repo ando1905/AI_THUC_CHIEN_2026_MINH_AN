@@ -135,7 +135,7 @@ export function parseMemberUpdateInput(input: unknown): MemberUpdateInput {
   const email =
     typeof contactRaw["email"] === "string" && EMAIL_REGEX.test(contactRaw["email"].trim())
       ? contactRaw["email"].trim()
-      : "nguyenductuan1101@gmail.com";
+      : "dominan1905@gmail.com";
   const github =
     typeof contactRaw["github"] === "string" && contactRaw["github"].trim()
       ? contactRaw["github"].trim()

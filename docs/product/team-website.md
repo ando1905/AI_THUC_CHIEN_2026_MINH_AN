@@ -81,10 +81,10 @@
 
 #### US-06: Khu vực Liên hệ & Hiển thị Gmail chính thức
 - **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
-- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem rõ địa chỉ Gmail liên hệ chính thức (`nguyenductuan1101@gmail.com`) và gửi thông tin liên hệ trên website so that tôi có thể kết nối hợp tác với team ngay lập tức.
+- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want xem rõ địa chỉ Gmail liên hệ chính thức (`dominan1905@gmail.com`) và gửi thông tin liên hệ trên website so that tôi có thể kết nối hợp tác với team ngay lập tức.
 - **Acceptance criteria:**
-  - [ ] Hiển thị nổi bật địa chỉ Gmail liên hệ chính thức của team: `nguyenductuan1101@gmail.com` kèm nút bấm `mailto:nguyenductuan1101@gmail.com` và nút sao chép nhanh email.
-  - [ ] Khu vực liên hệ hỗ trợ form gửi lời nhắn trực tiếp (Họ và tên, Email, Tiêu đề, Nội dung tin nhắn) qua `POST /api/contacts` hoặc chuyển tiếp thông tin liên hệ về `nguyenductuan1101@gmail.com`.
+  - [ ] Hiển thị nổi bật địa chỉ Gmail liên hệ chính thức của team: `dominan1905@gmail.com` kèm nút bấm `mailto:dominan1905@gmail.com` và nút sao chép nhanh email.
+  - [ ] Khu vực liên hệ hỗ trợ form gửi lời nhắn trực tiếp (Họ và tên, Email, Tiêu đề, Nội dung tin nhắn) qua `POST /api/contacts` hoặc chuyển tiếp thông tin liên hệ về `dominan1905@gmail.com`.
   - [ ] Xử lý validation ở cả client và server: thông báo lỗi rõ ràng nếu thiếu trường hoặc sai định dạng email.
   - [ ] Hiển thị trạng thái gửi (loading spinner), thông báo thành công và tự động reset form sau khi gửi thành công.
 - **Priority:** P0 (MVP)
@@ -129,7 +129,7 @@
 - **Cơ cấu đội ngũ MVP:** Cố định 4 thành viên ứng với 4 vai trò `PM`, `BA`, `FE`, `BE` (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Nguồn dữ liệu:** Lấy động từ Backend API, không hardcode cứng trên Frontend (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
-- **Q1 (Thông tin liên hệ Gmail):** Hiển thị trực tiếp địa chỉ Gmail chính thức `nguyenductuan1101@gmail.com` (`mailto:nguyenductuan1101@gmail.com`) ở khu vực liên hệ và hồ sơ team, kết hợp form liên hệ trên website (`US-06`, người duyệt: User).
+- **Q1 (Thông tin liên hệ Gmail):** Hiển thị trực tiếp địa chỉ Gmail chính thức `dominan1905@gmail.com` (`mailto:dominan1905@gmail.com`) ở khu vực liên hệ và hồ sơ team, kết hợp form liên hệ trên website (`US-06`, người duyệt: User).
 - **Q2 (Dự án tiêu biểu của Team):** Lấy dự án **"Profile Website Giới Thiệu Team"** làm dự án tiêu biểu của nhóm (`US-07`, repo `https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN`, người duyệt: User).
 - **Q3 (Dữ liệu mẫu & Quản trị):** Khởi tạo bộ dữ liệu mẫu (Seed Data) chuẩn hóa dựa trên chính project này tại [docs/product/seed-data.json](./seed-data.json) cho 4 vai trò (`PM`, `BA`, `FE`, `BE`) và dự án `"Profile Website Giới Thiệu Team"`, đồng thời hỗ trợ cập nhật qua Trang quản trị Admin CMS (`US-08`, người duyệt: User).
 
