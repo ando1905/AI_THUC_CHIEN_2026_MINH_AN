@@ -79,10 +79,20 @@
   - [ ] Trên Mobile (< 768px): danh sách thành viên hiển thị 1 cột, không xuất hiện thanh cuộn ngang (`overflow-x`), nút lọc và nút xem chi tiết dễ chạm.
 - **Priority:** P0 (MVP)
 
+#### US-06: Form gửi tin nhắn liên hệ trực tiếp
+- **Type:** `feature-request` · **Labels:** `product`, `feature-request`, `size:M`
+- **Story:** As a khách truy cập (đối tác / nhà tuyển dụng), I want điền và gửi form liên hệ trực tiếp trên website (họ tên, email, tiêu đề, nội dung tin nhắn) so that tôi có thể để lại lời nhắn hợp tác ngay lập tức mà không bắt buộc phải mở ứng dụng mail riêng.
+- **Acceptance criteria:**
+  - [ ] Khu vực liên hệ có form gồm các trường: Họ và tên (bắt buộc), Email liên hệ (bắt buộc, đúng định dạng email), Tiêu đề (tùy chọn), Nội dung tin nhắn (bắt buộc, tối thiểu 10 ký tự).
+  - [ ] Endpoint `POST /api/contacts` nhận payload `{ name, email, subject, message }`, validate dữ liệu đầu vào và lưu trữ tin nhắn / trả về HTTP 201 với mã phản hồi thành công.
+  - [ ] Xử lý validation ở cả client và server: thông báo lỗi rõ ràng nếu thiếu trường hoặc sai định dạng email.
+  - [ ] Hiển thị trạng thái gửi (loading spinner), thông báo thành công và tự động reset form sau khi gửi thành công.
+  - [ ] Có cơ chế chống spam cơ bản (rate limiting hoặc debounce nút gửi).
+- **Priority:** P0 (MVP)
+
 ---
 
 ## Later phases
-- **P1 — Form gửi tin nhắn liên hệ trực tiếp:** Cho phép khách gửi yêu cầu hợp tác trực tiếp trên web thay vì chỉ bấm link Email/LinkedIn (cần làm rõ Q1).
 - **P1 — Mục Dự án tiêu biểu của Team:** Giới thiệu các case study chung của cả nhóm ngoài dự án cá nhân (cần làm rõ Q2).
 - **P2 — Trang quản trị (Admin CMS):** Cho phép thành viên tự đăng nhập chỉnh sửa hồ sơ thay vì cập nhật qua database/seed data (cần làm rõ Q3).
 
@@ -99,14 +109,12 @@
 - **Cơ cấu đội ngũ MVP:** Cố định 4 thành viên ứng với 4 vai trò `PM`, `BA`, `FE`, `BE` (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Nguồn dữ liệu:** Lấy động từ Backend API, không hardcode cứng trên Frontend (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
 - **Thiết bị mục tiêu:** Responsive cho Desktop (2 hoặc 4 cột) và Mobile (1 cột) (nguồn: [user-story-team-website.md](../../user-story-team-website.md)).
+- **Q1 (Form liên hệ trực tiếp):** Đã quyết định triển khai Form gửi tin nhắn liên hệ trực tiếp trên website (lưu dữ liệu qua Backend API `POST /api/contacts`, validate đầy đủ trường bắt buộc, có phản hồi gửi thành công) - đưa vào phạm vi MVP dưới dạng story `US-06` (người duyệt: User).
 
 ---
 
 ## Open questions & assumptions
-1. **Q1 (Contact flow):** Có cần form gửi tin nhắn liên hệ trực tiếp trên web ở MVP hay chỉ hiển thị link Email/LinkedIn/GitHub?  
-   - *Default (chưa xác nhận):* Chỉ hiển thị link Email/LinkedIn/GitHub trong MVP; form liên hệ chuyển sang P1.
-2. **Q2 (Team showcase):** Có cần thêm mục Dự án tiêu biểu của Team ở phiên bản tiếp theo hay không?  
+1. **Q2 (Team showcase):** Có cần thêm mục Dự án tiêu biểu của Team ở phiên bản tiếp theo hay không?  
    - *Default (chưa xác nhận):* Tách sang P1 (Later phases); MVP chỉ hiển thị dự án tiêu biểu trong hồ sơ từng thành viên.
-3. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
+2. **Q3 (Content management):** Có cần trang quản trị (Admin) để tự sửa thông tin thành viên hay cập nhật trực tiếp qua database/seed data ở giai đoạn MVP?  
    - *Default (chưa xác nhận):* Cập nhật qua database/seed data ở MVP; Admin CMS chuyển sang P2.
-4. **Assumption (GitHub Sync):** Để đồng bộ các P0 User Stories (`US-01` đến `US-05`) thành GitHub Issues và gắn vào GitHub Project (`https://github.com/users/ando1905/projects/1/`), cần xác định repository GitHub đích và môi trường có `gh` CLI đã đăng nhập quyền `project` + `repo`.
