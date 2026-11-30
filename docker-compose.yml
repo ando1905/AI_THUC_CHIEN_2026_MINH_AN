@@ -1,0 +1,12 @@
+services:
+  team-website:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - ADMIN_USER=admin
+      - ADMIN_PASS=admin2026
+      - JWT_SECRET=ai-thuc-chien-2026-secret
+    volumes:
+      - ./data:/app/data

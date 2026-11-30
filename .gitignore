@@ -1,6 +1,8 @@
-# Nested external repository
+# Nested external repository & local runtime tools
 open-sdlc-skills/
 bin/
+node_modules/
+data/
 
 # OS / Editor
 .DS_Store

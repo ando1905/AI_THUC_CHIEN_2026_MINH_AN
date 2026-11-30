@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS — AI Thực Chiến 2026 Team</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <!-- Top Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-xs font-bold uppercase">Admin CMS</span>
+        <h1 class="font-bold text-base sm:text-lg text-white">Quản trị Hồ sơ Team & Dự án (US-08)</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm text-slate-200 border border-slate-700 transition">
+          ← Xem Website
+        </a>
+        <button id="logout-btn" class="hidden px-3.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-medium transition">
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Login View -->
+    <div id="login-view" class="max-w-md mx-auto mt-8 p-6 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
+      <h2 class="text-2xl font-bold text-white">Đăng nhập Quản trị viên</h2>
+      <p class="mt-1 text-xs sm:text-sm text-slate-400">
+        Xác thực JWT bảo mật để cập nhật thông tin 4 thành viên (<code class="text-indigo-300">PM, BA, FE, BE</code>), dự án tiêu biểu và hộp thư liên hệ.
+      </p>
+
+      <div class="mt-4 p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-xs text-indigo-200">
+        Tài khoản mặc định (Demo): <strong>username:</strong> <code>admin</code> · <strong>password:</strong> <code>admin2026</code>
+      </div>
+
+      <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-rose-950/60 border border-rose-700 text-xs text-rose-200"></div>
+
+      <form id="login-form" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Username</label>
+          <input id="login-user" type="text" value="admin" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-300 mb-1">Password</label>
+          <input id="login-pass" type="password" value="admin2026" required class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
+          Đăng nhập vào CMS
+        </button>
+      </form>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="hidden space-y-8">
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+        <button data-tab="members" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white">
+          👥 Quản lý 4 Thành viên
+        </button>
+        <button data-tab="projects" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800">
+          🚀 Quản lý Dự án tiêu biểu
+        </button>
+        <button data-tab="contacts" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800">
+          ✉️ Hộp thư Liên hệ
+        </button>
+      </div>
+
+      <div id="cms-toast" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+      <!-- Tab 1: Members Management -->
+      <section id="tab-members" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Danh sách 4 Thành viên</h3>
+          <div id="admin-members-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <form id="member-edit-form" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white">Chỉnh sửa Hồ sơ Thành viên</h3>
+              <span id="edit-member-id-badge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-indigo-300 font-mono"></span>
+            </div>
+            <input type="hidden" id="edit-member-id" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Họ và tên *</label>
+                <input id="edit-member-name" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Vai trò (Role) *</label>
+                <select id="edit-member-role" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm">
+                  <option value="PM">PM</option>
+                  <option value="BA">BA</option>
+                  <option value="FE">FE</option>
+                  <option value="BE">BE</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Chức danh *</label>
+                <input id="edit-member-title" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Giới thiệu ngắn (Bio) *</label>
+              <textarea id="edit-member-bio" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Kỹ năng (ngăn cách bởi dấu phẩy) *</label>
+              <input id="edit-member-skills" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Email liên hệ</label>
+                <input id="edit-member-email" type="email" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">GitHub URL</label>
+                <input id="edit-member-github" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">LinkedIn URL</label>
+                <input id="edit-member-linkedin" type="text" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+              💾 Lưu cập nhật Thành viên
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab 2: Featured Projects Management -->
+      <section id="tab-projects" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 space-y-4">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Danh sách Dự án tiêu biểu</h3>
+          <div id="admin-projects-list" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <form id="project-add-form" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+            <h3 class="text-lg font-bold text-white">Thêm Dự án tiêu biểu mới</h3>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Tên dự án *</label>
+              <input id="proj-title" type="text" required placeholder="Profile Website Giới Thiệu Team" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Mô tả dự án * (tối thiểu 10 ký tự)</label>
+              <textarea id="proj-desc" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Tech Stack (ngăn cách bởi dấu phẩy) *</label>
+              <input id="proj-stack" type="text" required placeholder="TypeScript, Tailwind CSS, REST API" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Demo / Project Board URL</label>
+                <input id="proj-demo" type="text" placeholder="https://github.com/users/ando1905/projects/1/" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Repo URL</label>
+                <input id="proj-repo" type="text" placeholder="https://github.com/ando1905/AI_THUC_CHIEN_2026_MINH_AN" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
+              + Thêm Dự án
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Tab 3: Contacts Inbox -->
+      <section id="tab-contacts" class="hidden space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Hộp thư Liên hệ từ Website</h3>
+        <div id="admin-contacts-list" class="space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const TOKEN_KEY = "ai_thuc_chien_admin_jwt";
+    let adminMembers = [];
+
+    function getToken() {
+      return sessionStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    function setToken(token) {
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      else sessionStorage.removeItem(TOKEN_KEY);
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById("cms-toast");
+      el.className = isError
+        ? "p-4 rounded-xl text-sm font-medium bg-rose-950/70 border border-rose-700 text-rose-200"
+        : "p-4 rounded-xl text-sm font-medium bg-emerald-950/70 border border-emerald-700 text-emerald-200";
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+      const token = getToken();
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (res.status === 401 && url !== "/api/admin/login") {
+        setToken("");
+        renderAuthState();
+        throw new Error("Phiên đăng nhập hết hạn, vui lòng đăng nhập lại.");
+      }
+      return res;
+    }
+
+    function renderAuthState() {
+      const token = getToken();
+      const loginView = document.getElementById("login-view");
+      const dashView = document.getElementById("dashboard-view");
+      const logoutBtn = document.getElementById("logout-btn");
+
+      if (token) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        loadAdminData();
+      } else {
+        loginView.classList.remove("hidden");
+        dashView.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    }
+
+    async function loadAdminData() {
+      await Promise.all([loadAdminMembers(), loadAdminProjects(), loadAdminContacts()]);
+    }
+
+    async function loadAdminMembers() {
+      const res = await apiFetch("/api/admin/members");
+      if (!res.ok) return;
+      const data = await res.json();
+      adminMembers = data.items || [];
+      const listEl = document.getElementById("admin-members-list");
+      listEl.innerHTML = adminMembers.map((m) => `
+        <button
+          type="button"
+          data-id="${m.id}"
+          class="select-member-btn w-full text-left p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 transition flex items-center justify-between"
+        >
+          <div>
+            <div class="font-bold text-white">${m.name}</div>
+            <div class="text-xs text-slate-400">${m.roleTitle}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300">${m.role}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".select-member-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = adminMembers.find((x) => x.id === btn.getAttribute("data-id"));
+          if (found) populateMemberForm(found);
+        });
+      });
+
+      if (adminMembers[0]) populateMemberForm(adminMembers[0]);
+    }
+
+    function populateMemberForm(m) {
+      document.getElementById("edit-member-id").value = m.id;
+      document.getElementById("edit-member-id-badge").textContent = m.id;
+      document.getElementById("edit-member-name").value = m.name;
+      document.getElementById("edit-member-role").value = m.role;
+      document.getElementById("edit-member-title").value = m.roleTitle || "";
+      document.getElementById("edit-member-bio").value = m.shortBio || "";
+      document.getElementById("edit-member-skills").value = (m.skills || []).join(", ");
+      document.getElementById("edit-member-email").value = (m.contactLinks && m.contactLinks.email) || "";
+      document.getElementById("edit-member-github").value = (m.contactLinks && m.contactLinks.github) || "";
+      document.getElementById("edit-member-linkedin").value = (m.contactLinks && m.contactLinks.linkedin) || "";
+    }
+
+    document.getElementById("member-edit-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-member-id").value;
+      const current = adminMembers.find((x) => x.id === id) || {};
+      const payload = {
+        name: document.getElementById("edit-member-name").value.trim(),
+        role: document.getElementById("edit-member-role").value,
+        roleTitle: document.getElementById("edit-member-title").value.trim(),
+        avatarUrl: current.avatarUrl || "/avatars/default.png",
+        shortBio: document.getElementById("edit-member-bio").value.trim(),
+        skills: document.getElementById("edit-member-skills").value.split(",").map((s) => s.trim()).filter(Boolean),
+        experience: current.experience || [],
+        featuredProjects: current.featuredProjects || [],
+        contactLinks: {
+          email: document.getElementById("edit-member-email").value.trim(),
+          github: document.getElementById("edit-member-github").value.trim(),
+          linkedin: document.getElementById("edit-member-linkedin").value.trim()
+        }
+      };
+
+      const res = await apiFetch(`/api/admin/members/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Lỗi cập nhật thành viên", true);
+        return;
+      }
+      showToast(`✅ Đã cập nhật thông tin thành viên ${data.item.name}`);
+      await loadAdminMembers();
+    });
+
+    async function loadAdminProjects() {
+      const res = await fetch("/api/projects");
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = data.items || [];
+      const listEl = document.getElementById("admin-projects-list");
+      listEl.innerHTML = items.map((p) => `
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start justify-between gap-4">
+          <div>
+            <div class="font-bold text-white text-base">${p.title}</div>
+            <p class="text-xs text-slate-400 mt-1">${p.description}</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              ${(p.techStack || []).map((t) => `<span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-cyan-300">${t}</span>`).join("")}
+            </div>
+          </div>
+          <button data-del-proj="${p.id}" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 text-xs font-semibold">
+            Xóa
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-del-proj]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-del-proj");
+          const delRes = await apiFetch(`/api/admin/projects/${encodeURIComponent(id)}`, { method: "DELETE" });
+          if (delRes.ok) {
+            showToast("🗑️ Đã xóa dự án");
+            loadAdminProjects();
+          }
+        });
+      });
+    }
+
+    document.getElementById("project-add-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("proj-title").value.trim(),
+        description: document.getElementById("proj-desc").value.trim(),
+        techStack: document.getElementById("proj-stack").value.split(",").map((s) => s.trim()).filter(Boolean),
+        demoUrl: document.getElementById("proj-demo").value.trim(),
+        repoUrl: document.getElementById("proj-repo").value.trim()
+      };
+      const res = await apiFetch("/api/admin/projects", {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Không thể thêm dự án", true);
+        return;
+      }
+      showToast(`✅ Đã thêm dự án: ${data.item.title}`);
+      document.getElementById("project-add-form").reset();
+      loadAdminProjects();
+    });
+
+    async function loadAdminContacts() {
+      const res = await apiFetch("/api/admin/contacts");
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = data.items || [];
+      const listEl = document.getElementById("admin-contacts-list");
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-sm text-slate-400">Chưa có tin nhắn liên hệ nào.</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map((c) => `
+        <div class="p-5 rounded-2xl bg-slate-900 border ${c.isRead ? 'border-slate-800 opacity-75' : 'border-indigo-500/50'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white">${c.name}</span>
+              <span class="text-xs text-indigo-300">&lt;${c.email}&gt;</span>
+              <span class="text-xs px-2 py-0.5 rounded-full ${c.isRead ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300'}">
+                ${c.isRead ? 'Đã đọc' : 'Mới'}
+              </span>
+            </div>
+            <div class="text-xs font-semibold text-slate-300 mt-1">${c.subject}</div>
+            <p class="text-sm text-slate-200 mt-1">${c.message}</p>
+          </div>
+          <button
+            data-toggle-contact="${c.id}"
+            data-read="${!c.isRead}"
+            class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 shrink-0"
+          >
+            Đánh dấu ${c.isRead ? 'Chưa đọc' : 'Đã đọc'}
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-toggle-contact]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-toggle-contact");
+          const isRead = btn.getAttribute("data-read") === "true";
+          await apiFetch(`/api/admin/contacts/${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ isRead })
+          });
+          loadAdminContacts();
+        });
+      });
+    }
+
+    // Login Form
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("login-error");
+      errEl.classList.add("hidden");
+      const username = document.getElementById("login-user").value.trim();
+      const password = document.getElementById("login-pass").value;
+
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.error || "Đăng nhập thất bại";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      setToken(data.token);
+      renderAuthState();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      setToken("");
+      renderAuthState();
+    });
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+        ["members", "projects", "contacts"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.className = "tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800";
+        });
+        btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white";
+      });
+    });
+
+    renderAuthState();
+  </script>
+</body>
+</html>

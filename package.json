@@ -1,0 +1,17 @@
+{
+  "name": "ai-thuc-chien-2026-team-website",
+  "version": "1.0.0",
+  "description": "Profile Website Giới Thiệu Team (PM, BA, FE, BE) & Admin CMS theo chuẩn Open SDLC",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server/index.ts",
+    "dev": "node --watch --experimental-strip-types src/server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/api.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
