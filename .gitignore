@@ -1,5 +1,6 @@
 # Nested external repository
 open-sdlc-skills/
+bin/
 
 # OS / Editor
 .DS_Store
